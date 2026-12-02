@@ -149,13 +149,27 @@ const more = dogs.filter((d) => d.slug !== dog.slug).slice(0, 4);
             )
           }
 
+          {/* The wrapper stays whatever the status, because the live script
+              finds this dog by its data-dog-id to detect an adoption. Only
+              what sits inside it changes. */}
           <div data-apply data-dog-id={dog.id}>
-            <div class="btn-row">
-              <a class="btn btn--ember btn--block" href={forms.adopt}>
-                Apply to adopt {dog.name}
-              </a>
-              <a class="btn btn--ghost btn--block" href={forms.foster}>Foster instead</a>
-            </div>
+            {dog.status === "coming-soon" ? (
+              <div class="btn-row">
+                <a class="btn btn--ember btn--block" href={url("/dogs")}>
+                  Meet the dogs ready now
+                </a>
+                <a class="btn btn--ghost btn--block" href={forms.foster}>
+                  Foster instead
+                </a>
+              </div>
+            ) : (
+              <div class="btn-row">
+                <a class="btn btn--ember btn--block" href={forms.adopt}>
+                  Apply to adopt {dog.name}
+                </a>
+                <a class="btn btn--ghost btn--block" href={forms.foster}>Foster instead</a>
+              </div>
+            )}
 
             <p style="font-size: 0.88rem; color: var(--ink-faint); margin-top: 1rem;">
               Applications are reviewed by volunteers, so give us a few days. We

@@ -43,26 +43,29 @@ export const STATUS_LABEL: Record<DogStatus, string> = {
  * The note on a dog's own page. Written as a lead and a body so the dog's
  * name can carry the sentence rather than being bolted onto a generic one.
  *
- * Both statuses take applications, and that is the rescue's own call rather
- * than a default. A trial that falls through means there is already an
- * application in hand, one that works out is a chance to point a good
- * applicant at another dog, and a coming-soon dog is simply not ready yet.
- * Don't quietly turn either of these into a closed door.
+ * The two statuses are not symmetrical, and the rescue was explicit about it
+ * (2026-12-01): a coming-soon dog takes NO applications until cleared, so
+ * that page shows no Apply button at all. A dog on trial does take them, but
+ * the page has to say plainly that the dog is likely staying — a hopeful
+ * application is fine, a misled one is not. Don't quietly flip either.
  */
-export const STATUS_NOTE: Record<DogStatus, (name: string) => { lead: string; body: string }> = {
+export const STATUS_NOTE: Record<
+  DogStatus,
+  (name: string) => { lead: string; body: string }
+> = {
   "coming-soon": (name) => ({
-    lead: `${name} is coming soon.`,
+    lead: `${name} isn't ready for applications yet.`,
     body:
-      "Still being assessed, treated or settling into a foster home — but go " +
-      "ahead and apply. Having your application in hand means we can move as " +
-      "soon as they're ready.",
+      "Still being assessed, treated or settling into a foster home. We don't " +
+      "take applications on a dog until they're cleared — check back, or meet " +
+      "the dogs who are ready now.",
   }),
   trial: (name) => ({
-    lead: `${name} is on a trial adoption.`,
+    lead: `${name} is on a trial adoption, and will most likely be staying.`,
     body:
-      "Go ahead and apply anyway — if the trial doesn't work out we'll already " +
-      "have your application, and if it does, we'd love to introduce you to one " +
-      "of our other awesome pups.",
+      "You're welcome to apply anyway — if the trial doesn't work out we'll " +
+      "already have your application, and if it does, we'd love to introduce " +
+      "you to one of our other awesome pups.",
   }),
 };
 
