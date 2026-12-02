@@ -60,7 +60,18 @@ const more = dogs.filter((d) => d.slug !== dog.slug).slice(0, 4);
           <dialog class="lightbox" id="lightbox" aria-label={`Full photo of ${dog.name}`}>
             <button class="lightbox__close" type="button" id="zoom-close" aria-label="Close">&#10005;</button>
             <div class="lightbox__inner">
-              <img class="lightbox__img" id="lightbox-img" src="" alt={`${dog.name}, full photo`} />
+              {/* A 1x1 transparent placeholder, swapped for the real photo
+                  when the lightbox opens. Not src="" — the browser resolves
+                  that against the current URL and fetches the page itself as
+                  an image. Not a missing src either, which leaves an <img>
+                  that never loads. A data URI costs no request and counts as
+                  loaded. */}
+              <img
+                class="lightbox__img"
+                id="lightbox-img"
+                src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                alt={`${dog.name}, full photo`}
+              />
             </div>
           </dialog>
 
