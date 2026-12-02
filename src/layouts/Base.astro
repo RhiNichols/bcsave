@@ -42,7 +42,30 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
+    {/*
+      The rescue's own Border Collie mark. It replaced the Astro starter's
+      default logo, which had been shipping as the favicon by accident.
+
+      PNGs rather than an SVG because the artwork is a raster silhouette — an
+      SVG wrapper around a PNG is 50KB pretending to be a vector. The dark
+      variant is the same mark in white: a solid black silhouette disappears
+      against a dark browser tab, and a raster can't restyle itself the way a
+      real vector can, so the swap is done with a media query instead.
+    */}
+    <link rel="icon" href={url("/favicon.ico")} sizes="32x32" />
+    <link
+      rel="icon"
+      href={url("/favicon-32.png")}
+      type="image/png"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="icon"
+      href={url("/favicon-32-dark.png")}
+      type="image/png"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link rel="apple-touch-icon" href={url("/apple-touch-icon.png")} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
