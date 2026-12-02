@@ -807,6 +807,27 @@ a.hero__eyebrow:hover .hero__eyebrow-go {
   color: var(--ink-soft);
 }
 
+/* Coming soon and Trial & pending, below the dogs you can actually take home
+   today. Set apart with a rule rather than a box: they are the same kind of
+   thing as the grid above, just not available yet. */
+.dog-section {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding-top: clamp(1.5rem, 4vw, 2.25rem);
+  border-top: 1px solid var(--line);
+}
+
+.dog-section__head {
+  font-size: clamp(1.35rem, 3.6vw, 1.8rem);
+  margin-bottom: 0.4rem;
+}
+
+.dog-section__note {
+  color: var(--ink-soft);
+  max-width: 60ch;
+  margin-bottom: clamp(1.1rem, 3vw, 1.6rem);
+  font-size: 0.95rem;
+}
+
 /* Added since the last build (src/lib/live-dogs.ts). Top right, so it can sit
    beside a Puppy tag. */
 .dog__tag--new {

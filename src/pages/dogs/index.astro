@@ -8,19 +8,28 @@ import { forms } from "../../data/links";
 // Sort puppies and younger dogs first — that is what most visitors arrive for,
 // and it keeps the top of the grid lively.
 const order = { puppy: 0, young: 1, adult: 2, senior: 3 } as const;
-const sorted = [...dogs].sort(
-  (a, b) => order[ageGroup(a)] - order[ageGroup(b)]
-);
+const byAge = (a: typeof dogs[number], b: typeof dogs[number]) =>
+  order[ageGroup(a)] - order[ageGroup(b)];
+
+/*
+ * Three lists, not one. Sixty-five cards in a single grid is a wall, and
+ * nearly half of them are not actually adoptable today — a badge in that
+ * density gets skimmed past. Splitting them says the same thing structurally,
+ * which is harder to miss than a label.
+ *
+ * Available comes first and is the only one the live layer appends new
+ * arrivals to; a dog's flag is a build-time fact, so a dog who turns up
+ * between rebuilds is treated as plainly available until the next one.
+ */
+const available = dogs.filter((d) => !d.status).sort(byAge);
+const comingSoon = dogs.filter((d) => d.status === "coming-soon").sort(byAge);
+const onTrial = dogs.filter((d) => d.status === "trial").sort(byAge);
 
 const regions = locations();
 
 
 // Chip counts, so nobody taps a filter that returns nothing.
 const counts = { puppy: 0, young: 0, adult: 0, senior: 0 };
-const statusCounts = {
-  "coming-soon": dogs.filter((d) => d.status === "coming-soon").length,
-  trial: dogs.filter((d) => d.status === "trial").length,
-};
 for (const d of dogs) counts[ageGroup(d)]++;
 ---
 
@@ -102,27 +111,6 @@ for (const d of dogs) counts[ageGroup(d)]++;
       <button class="chip" data-filter="sex:Female" aria-pressed="false">Female</button>
       <button class="chip" data-filter="sex:Male" aria-pressed="false">Male</button>
 
-      {
-        /* Only shown when the rescue has dogs in that state — an empty filter
-           is worse than no filter. These come from ShelterManager flags, so
-           the counts move on their own. */
-        (statusCounts["coming-soon"] > 0 || statusCounts.trial > 0) && (
-          <>
-            <p class="filters__label">Status</p>
-            {statusCounts["coming-soon"] > 0 && (
-              <button class="chip" data-filter="status:coming-soon" aria-pressed="false">
-                Coming soon (<span data-chip-count>{statusCounts["coming-soon"]}</span>)
-              </button>
-            )}
-            {statusCounts.trial > 0 && (
-              <button class="chip" data-filter="status:trial" aria-pressed="false">
-                Trial &amp; pending (<span data-chip-count>{statusCounts.trial}</span>)
-              </button>
-            )}
-          </>
-        )
-      }
-
       <p class="filters__label">Region</p>
       {
         regions.map((r) => (
@@ -135,9 +123,48 @@ for (const d of dogs) counts[ageGroup(d)]++;
 
     <p id="filter-count" class="lede" aria-live="polite" style="font-size: 0.95rem;"></p>
 
-    <ul class="dog-grid" id="dog-grid">
-      {sorted.map((dog, i) => <DogCard dog={dog} eager={i < 6} level={2} />)}
-    </ul>
+    <div id="dog-sections">
+      <ul class="dog-grid" id="dog-grid">
+        {available.map((dog, i) => <DogCard dog={dog} eager={i < 6} level={2} />)}
+      </ul>
+
+      {
+        comingSoon.length > 0 && (
+          <section class="dog-section" data-section="coming-soon">
+            <h2 class="dog-section__head">Coming soon</h2>
+            <p class="dog-section__note">
+              Not quite ready for adoption &mdash; still being assessed, treated
+              or settling into a foster home. Go ahead and apply: having your
+              application in hand means we can move as soon as they're cleared.
+            </p>
+            <ul class="dog-grid" id="grid-coming-soon">
+              {comingSoon.map((dog) => (
+                <DogCard dog={dog} level={3} />
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        onTrial.length > 0 && (
+          <section class="dog-section" data-section="trial">
+            <h2 class="dog-section__head">Trial &amp; pending</h2>
+            <p class="dog-section__note">
+              Living with a family on a trial adoption. Apply anyway &mdash; if a
+              trial doesn't work out we'll already have your application, and if
+              it does, we'd love to introduce you to one of our other awesome
+              pups.
+            </p>
+            <ul class="dog-grid" id="grid-trial">
+              {onTrial.map((dog) => (
+                <DogCard dog={dog} level={3} />
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </div>
 
     <p id="filter-empty" class="notice" hidden>
       No dogs match that filter right now. Try another, or
@@ -197,6 +224,9 @@ for (const d of dogs) counts[ageGroup(d)]++;
 
   const chips = document.querySelectorAll<HTMLButtonElement>(".chip");
   const grid = document.getElementById("dog-grid");
+  // Everything the filters act on: the available grid plus the Coming soon
+  // and Trial & pending sections.
+  const sections = document.getElementById("dog-sections");
   const empty = document.getElementById("filter-empty");
   const count = document.getElementById("filter-count");
 
@@ -205,7 +235,18 @@ for (const d of dogs) counts[ageGroup(d)]++;
 
     // Re-queried rather than captured: the live refresh below adds and removes
     // cards after this runs, and a stale list would filter dogs that are gone.
-    const cardsNow = () => Array.from(grid.querySelectorAll<HTMLElement>(".dog"));
+    const cardsNow = () =>
+      Array.from((sections ?? grid).querySelectorAll<HTMLElement>(".dog"));
+
+    /** A section with nothing left showing is noise — hide the heading too. */
+    const trimSections = () => {
+      for (const sec of document.querySelectorAll<HTMLElement>(".dog-section")) {
+        const any = Array.from(sec.querySelectorAll<HTMLElement>(".dog")).some(
+          (c) => !c.hidden
+        );
+        sec.hidden = !any;
+      }
+    };
 
     // Position of each dog in this browser's history, newest first. Read fresh
     // every time: the live refresh swaps cards in and out underneath us, and
@@ -235,6 +276,8 @@ for (const d of dogs) counts[ageGroup(d)]++;
         card.style.order = rank && match ? String(rank.get(id)) : "";
         if (match) shown++;
       }
+
+      trimSections();
 
       empty.hidden = shown > 0;
       count.textContent =
@@ -279,9 +322,14 @@ for (const d of dogs) counts[ageGroup(d)]++;
     // Filters work from the first paint; this only corrects the data behind
     // them. A failed refresh returns null and the page is left exactly as
     // built.
-    refreshGrid(grid).then((result) => {
+    const extraGrids = [
+      document.getElementById("grid-coming-soon"),
+      document.getElementById("grid-trial"),
+    ].filter((el): el is HTMLElement => el !== null);
+
+    refreshGrid(grid, extraGrids).then((result) => {
       if (!result) return;
-      recount(grid);
+      recount(sections ?? grid);
       syncRecentChip();
       apply(current);
 

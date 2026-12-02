@@ -189,7 +189,17 @@ export interface RefreshResult {
  * Refresh a grid in place. Returns what changed, or null if the live feed
  * could not be reached and the page was left exactly as built.
  */
-export async function refreshGrid(grid: HTMLElement): Promise<RefreshResult | null> {
+export async function refreshGrid(
+  grid: HTMLElement,
+  /**
+   * Further grids to prune with the same answer. The page is split into
+   * Available, Coming soon and Trial & pending, and a dog adopted out of any
+   * of them has to go — but the feed is ~1.5MB and some visitors are on a
+   * rural signal, so it gets read once and reused rather than fetched per
+   * section. New arrivals still land in the main grid only.
+   */
+  alsoPrune: ParentNode[] = []
+): Promise<RefreshResult | null> {
   // Cap the whole exercise. A slow feed must not leave the page half-updated
   // while someone is reading it. Generous because the visitor's phone now
   // downloads the feed itself, possibly on a weak rural signal — and the page
@@ -208,8 +218,20 @@ export async function refreshGrid(grid: HTMLElement): Promise<RefreshResult | nu
     if (!ids.size) return null;
     const fetchedAt = new Date().toISOString();
 
+    for (const root of alsoPrune) dropAdopted(root, ids);
+
     const cards = Array.from(grid.querySelectorAll<HTMLLIElement>(".dog"));
-    const onPage = new Set(cards.map((c) => c.dataset.id ?? ""));
+
+    // "Already on the page" has to mean the whole page, not just this grid.
+    // The dogs flagged Coming soon or Trial & pending live in their own
+    // sections now, so counting only this grid made every one of them look
+    // like a brand-new arrival and appended a second copy of all 28.
+    const onPage = new Set<string>(cards.map((c) => c.dataset.id ?? ""));
+    for (const root of alsoPrune) {
+      for (const c of root.querySelectorAll<HTMLElement>(".dog[data-id]")) {
+        onPage.add(c.dataset.id ?? "");
+      }
+    }
 
     // Adopted since the build.
     let removed = 0;
@@ -236,7 +258,10 @@ export async function refreshGrid(grid: HTMLElement): Promise<RefreshResult | nu
       added++;
     }
 
-    return { total: grid.querySelectorAll(".dog").length, fetchedAt, removed, added };
+    const total =
+      grid.querySelectorAll(".dog").length +
+      alsoPrune.reduce((n, root) => n + root.querySelectorAll(".dog").length, 0);
+    return { total, fetchedAt, removed, added };
   } catch {
     return null;
   } finally {
