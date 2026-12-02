@@ -28,9 +28,15 @@ export interface Dog {
 export type DogStatus = "coming-soon" | "trial";
 
 /** What each status is called on the page, and what it means to a visitor. */
+/**
+ * Badge and filter text. "Trial & pending" rather than "On trial" because the
+ * rescue says "pending adoption" out loud while ShelterManager's flag is
+ * called "Trial Adoption" — they are the same dogs, and a visitor should not
+ * have to know which word we happen to use.
+ */
 export const STATUS_LABEL: Record<DogStatus, string> = {
   "coming-soon": "Coming soon",
-  trial: "On trial",
+  trial: "Trial & pending",
 };
 
 /**
