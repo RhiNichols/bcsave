@@ -43,11 +43,26 @@ const more = dogs.filter((d) => d.slug !== dog.slug).slice(0, 4);
               src={url(`${dog.images[0]}.webp`)}
               alt={`${dog.name}, a Border Collie available for adoption`}
               width="1100"
-              height="825"
+              height="1100"
               fetchpriority="high"
               decoding="async"
             />
+            <button class="gallery__zoom" type="button" id="zoom-open"
+                    aria-label={`See the full photo of ${dog.name}`}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+              </svg>
+              Full photo
+            </button>
           </div>
+
+          <dialog class="lightbox" id="lightbox" aria-label={`Full photo of ${dog.name}`}>
+            <button class="lightbox__close" type="button" id="zoom-close" aria-label="Close">&#10005;</button>
+            <div class="lightbox__inner">
+              <img class="lightbox__img" id="lightbox-img" src="" alt={`${dog.name}, full photo`} />
+            </div>
+          </dialog>
 
           {
             dog.images.length > 1 && (
@@ -175,6 +190,29 @@ const more = dogs.filter((d) => d.slug !== dog.slug).slice(0, 4);
       main.src = full;
       for (const b of thumbs) b.setAttribute("aria-current", "false");
       btn.setAttribute("aria-current", "true");
+    });
+  }
+
+  // Full photo, uncropped and as large as the screen allows. The page already
+  // shows the whole image, so this is about size rather than rescuing a crop.
+  const box = document.getElementById("lightbox") as HTMLDialogElement | null;
+  const boxImg = document.getElementById("lightbox-img") as HTMLImageElement | null;
+  const openBtn = document.getElementById("zoom-open");
+  const closeBtn = document.getElementById("zoom-close");
+
+  if (box && boxImg && main) {
+    const open = () => {
+      // Whichever photo is showing now, not just the first one.
+      boxImg.src = main.src;
+      box.showModal();
+    };
+    openBtn?.addEventListener("click", open);
+    main.addEventListener("click", open);
+    main.style.cursor = "zoom-in";
+    closeBtn?.addEventListener("click", () => box.close());
+    // Clicking the surround closes it; clicking the photo itself should not.
+    box.addEventListener("click", (e) => {
+      if (!(e.target as HTMLElement).closest(".lightbox__img")) box.close();
     });
   }
 

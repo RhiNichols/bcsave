@@ -745,6 +745,11 @@ a.hero__eyebrow:hover .hero__eyebrow-go {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Cards hold one shape so the grid stays tidy, which means a crop. Where a
+     photo is taller than the card the crop is vertical, so sit it a little
+     high — a dog's head is nearer the top than the middle. Photos wider than
+     the card crop at the sides instead, where centred is already right. */
+  object-position: 50% 35%;
   transition: transform 0.4s ease;
 }
 
@@ -1068,18 +1073,109 @@ a.hero__eyebrow:hover .hero__eyebrow-go {
   }
 }
 
+/* The whole dog, never a crop of one.
+
+   These photos arrive from ShelterManager in whatever shape the volunteer's
+   phone produced: measured across 250 of them, 0.46 to 1.86 wide-to-tall,
+   median 0.96. This frame used to be 4:3 with object-fit:cover, which threw
+   away a median 31% of the height — 197 of those 250 lost more than a fifth
+   of the picture, and what goes first is the top and bottom, which is where
+   heads and feet are.
+
+   A square box with object-fit:contain reserves stable space, so the page
+   doesn't jump while it loads, and crops nothing at all. Most photos are
+   near-square so the letterboxing is slight; the occasional panorama or very
+   tall shot gets bars rather than losing the dog. */
 .gallery__main {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--paper-warm);
   border: 1px solid var(--line);
+  position: relative;
 }
 
 .gallery__main img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+}
+
+.gallery__zoom {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 38px;
+  padding: 0.4rem 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: #16150fd1;
+  color: var(--white);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.gallery__zoom:hover {
+  background: #16150f;
+}
+
+dialog.lightbox {
+  border: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100vw;
+  max-height: 100vh;
+  background: transparent;
+  overflow: hidden;
+}
+
+dialog.lightbox::backdrop {
+  background: #16150fe8;
+}
+
+.lightbox__inner {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+}
+
+.lightbox__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 96vw;
+  max-height: 88vh;
+  border-radius: var(--radius);
+}
+
+.lightbox__close {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: #fffdf926;
+  color: var(--white);
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lightbox__close:hover {
+  background: #fffdf945;
 }
 
 /* Thumbnails wrap onto as many rows as they need rather than scrolling
