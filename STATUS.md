@@ -5,6 +5,12 @@ this up — start here. Last updated 2026-11-24.
 
 ## Where the site lives
 
+> **Out of date as of 2026-12-01.** bcsave.org is live on **Netlify**, built
+> from a fork of this repo (`bcsave/bcsave`), and the hourly rebuild is not
+> running. See [HOSTING.md](HOSTING.md) for what is actually published, what
+> is broken, and the options. The rest of this section describes the GitHub
+> Pages setup, which still serves `rhinichols.github.io/bcsave`.
+
 **GitHub Pages**, built and deployed by GitHub Actions
 (`.github/workflows/deploy.yml`). The address is
 `https://<owner>.github.io/bcsave/`. There are no deploy tokens or secrets to
@@ -64,6 +70,10 @@ ShelterManager is down. The homepage hero is a separate committed copy,
 `public/hero.webp`, so it cannot vanish when Pennie is adopted.
 
 ### Why not Netlify
+
+> Written when the site left Netlify. It went back on 2026-11 — see
+> [HOSTING.md](HOSTING.md). The cost reasoning below still holds and is the
+> main argument against staying there.
 
 The site ran on Netlify from 2026-08-14 to 2026-11. Netlify's free plan gives
 300 credits a month and a production deploy costs 15, so about 20 deploys a
