@@ -49,7 +49,20 @@ async function main() {
           hit++;
         }
       }
-      console.log(`  flag "${flag}": ${ids.size} in ShelterManager, ${hit} matched`);
+      if (ids.size === 0) {
+        // A flag nobody uses and a flag that doesn't exist return the same
+        // empty page — verified against a deliberately nonsense flag name,
+        // byte for byte. So a rename in ShelterManager silently empties a
+        // whole category here and the only symptom is a filter chip quietly
+        // never appearing. Say so loudly instead.
+        console.warn(
+          `  flag "${flag}": NOTHING RETURNED. Either no dog carries it right ` +
+            `now, or the flag has been renamed in ShelterManager and this ` +
+            `string no longer matches. Check Settings → Lookup Data → Animal Flags.`
+        );
+      } else {
+        console.log(`  flag "${flag}": ${ids.size} in ShelterManager, ${hit} matched`);
+      }
     } catch (err) {
       console.warn(`  flag "${flag}" could not be read (${err.message}) — skipping`);
     }
