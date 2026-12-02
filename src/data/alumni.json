@@ -30,6 +30,16 @@
     "image": "/alumni/ace-289"
   },
   {
+    "id": "331",
+    "slug": "pippa-331",
+    "name": "Pippa",
+    "sex": "Female",
+    "location": "Hill Country (SA/Austin)",
+    "blurb": "Pippa was a stray puppy found in South Texas and brought to a rural high-kill shelter.",
+    "adoptedMonth": "2026-11",
+    "image": "/alumni/pippa-331"
+  },
+  {
     "id": "311",
     "slug": "baylee-311",
     "name": "Baylee",
@@ -150,16 +160,6 @@
     "image": "/alumni/dallas-286"
   },
   {
-    "id": "302",
-    "slug": "chilly-302",
-    "name": "Chilly",
-    "sex": "Male",
-    "location": "Upper Gulf Coast (Houston)",
-    "blurb": "Chillie and his sister Millie were rescued from a breeder along with their mom.",
-    "adoptedMonth": "2026-09",
-    "image": "/alumni/chilly-302"
-  },
-  {
     "id": "299",
     "slug": "pennie-299",
     "name": "Pennie",
@@ -168,6 +168,16 @@
     "blurb": "Penny is a brilliant, affectionate, and loyal 5-year-old Border Collie/Mini Aussie mix who thrives on routine. At 39 lbs, she is the perfect medium size, fully crate-trained, house",
     "adoptedMonth": "2026-09",
     "image": "/alumni/pennie-299"
+  },
+  {
+    "id": "302",
+    "slug": "chilly-302",
+    "name": "Chilly",
+    "sex": "Male",
+    "location": "Upper Gulf Coast (Houston)",
+    "blurb": "Chillie and his sister Millie were rescued from a breeder along with their mom.",
+    "adoptedMonth": "2026-09",
+    "image": "/alumni/chilly-302"
   },
   {
     "id": "301",
@@ -240,16 +250,6 @@
     "image": "/alumni/freckles-306"
   },
   {
-    "id": "283",
-    "slug": "ruben-283",
-    "name": "Ruben",
-    "sex": "Male",
-    "location": "Hill Country (SA/Austin)",
-    "blurb": "Ruben was rescued from a central Tx shelter.",
-    "adoptedMonth": "2026-08",
-    "image": "/alumni/ruben-283"
-  },
-  {
     "id": "285",
     "slug": "antonio-285",
     "name": "Antonio",
@@ -258,6 +258,16 @@
     "blurb": "Antonio is the gentle giant of the litter—a thoughtful, affectionate puppy whose strongest bond is with his person. While he takes a little more time to process new environments th",
     "adoptedMonth": "2026-08",
     "image": "/alumni/antonio-285"
+  },
+  {
+    "id": "283",
+    "slug": "ruben-283",
+    "name": "Ruben",
+    "sex": "Male",
+    "location": "Hill Country (SA/Austin)",
+    "blurb": "Ruben was rescued from a central Tx shelter.",
+    "adoptedMonth": "2026-08",
+    "image": "/alumni/ruben-283"
   },
   {
     "id": "279",
@@ -336,7 +346,7 @@
     "sex": "Male",
     "location": "Unassigned",
     "blurb": "The ACOTAR litter (IYKYK) - Azriel (M, 10 lbs), Cassian (M, 11 lbs), and Nesta (F, 10 lbs) were born to a stray border collie mama in early Feb and were rescued by a wildlife rehab",
-    "adoptedMonth": "2026-07",
+    "adoptedMonth": "2026-08",
     "image": "/alumni/cassian-240"
   },
   {
@@ -346,7 +356,7 @@
     "sex": "Male",
     "location": "North Texas (DFW)",
     "blurb": "Follow Kona’s adventures on Instagram @foster_gma_abcr",
-    "adoptedMonth": "2026-07",
+    "adoptedMonth": "2026-08",
     "image": "/alumni/lakona-47"
   },
   {
@@ -390,14 +400,14 @@
     "image": "/alumni/roo-254"
   },
   {
-    "id": "264",
-    "slug": "bingoe-264",
-    "name": "Bingoe",
+    "id": "277",
+    "slug": "kumba-277",
+    "name": "Kumba",
     "sex": "Male",
-    "location": "Upper Gulf Coast (Houston)",
-    "blurb": "This handsome boy is equal parts playful and sweet. He loves toys, enjoys being active, and is always ready for fun. Despite his energetic personality, he’s not much of a barker an",
+    "location": "North Texas (DFW)",
+    "blurb": "Kumba was a shelter return. Originally adopted at around 3 months, he was returned for jumping on kids. Now around a year old and 50 lbs., we've found Kumba to be a lovable, dog/ki",
     "adoptedMonth": "2026-06",
-    "image": "/alumni/bingoe-264"
+    "image": "/alumni/kumba-277"
   },
   {
     "id": "230",
@@ -420,24 +430,14 @@
     "image": "/alumni/mor-239"
   },
   {
-    "id": "277",
-    "slug": "kumba-277",
-    "name": "Kumba",
+    "id": "264",
+    "slug": "bingoe-264",
+    "name": "Bingoe",
     "sex": "Male",
-    "location": "North Texas (DFW)",
-    "blurb": "Kumba was a shelter return. Originally adopted at around 3 months, he was returned for jumping on kids. Now around a year old and 50 lbs., we've found Kumba to be a lovable, dog/ki",
+    "location": "Upper Gulf Coast (Houston)",
+    "blurb": "This handsome boy is equal parts playful and sweet. He loves toys, enjoys being active, and is always ready for fun. Despite his energetic personality, he’s not much of a barker an",
     "adoptedMonth": "2026-06",
-    "image": "/alumni/kumba-277"
-  },
-  {
-    "id": "273",
-    "slug": "junebug-273",
-    "name": "JuneBug",
-    "sex": "Female",
-    "location": "Hill Country (SA/Austin)",
-    "blurb": "JuneBug and her littermates were born at the end of April to Momma Bug. They are currently being fostered south west of Austin, in Cedar Creek and will be available to adopt the se",
-    "adoptedMonth": "2026-06",
-    "image": "/alumni/junebug-273"
+    "image": "/alumni/bingoe-264"
   },
   {
     "id": "179",
@@ -448,6 +448,16 @@
     "blurb": "",
     "adoptedMonth": "2026-06",
     "image": "/alumni/disco-179"
+  },
+  {
+    "id": "273",
+    "slug": "junebug-273",
+    "name": "JuneBug",
+    "sex": "Female",
+    "location": "Hill Country (SA/Austin)",
+    "blurb": "JuneBug and her littermates were born at the end of April to Momma Bug. They are currently being fostered south west of Austin, in Cedar Creek and will be available to adopt the se",
+    "adoptedMonth": "2026-06",
+    "image": "/alumni/junebug-273"
   },
   {
     "id": "236",
@@ -550,16 +560,6 @@
     "image": "/alumni/stellae-246"
   },
   {
-    "id": "242",
-    "slug": "nesta-242",
-    "name": "Nesta",
-    "sex": "Female",
-    "location": "Unassigned",
-    "blurb": "The ACOTAR litter (IYKYK) - Azriel (M, 10 lbs), Cassian (M, 11 lbs), and Nesta (F, 10 lbs) were born to a stray border collie mama in early Feb and were rescued by a wildlife rehab",
-    "adoptedMonth": "2026-05",
-    "image": "/alumni/nesta-242"
-  },
-  {
     "id": "245",
     "slug": "clyde-245",
     "name": "Clyde",
@@ -568,6 +568,16 @@
     "blurb": "Clyde and his siblings Stellae and Frost were abandoned at a high school in NE Texas and were strays for several weeks before getting rescued.",
     "adoptedMonth": "2026-05",
     "image": "/alumni/clyde-245"
+  },
+  {
+    "id": "242",
+    "slug": "nesta-242",
+    "name": "Nesta",
+    "sex": "Female",
+    "location": "Unassigned",
+    "blurb": "The ACOTAR litter (IYKYK) - Azriel (M, 10 lbs), Cassian (M, 11 lbs), and Nesta (F, 10 lbs) were born to a stray border collie mama in early Feb and were rescued by a wildlife rehab",
+    "adoptedMonth": "2026-05",
+    "image": "/alumni/nesta-242"
   },
   {
     "id": "258",
@@ -630,16 +640,6 @@
     "image": "/alumni/remmie-249"
   },
   {
-    "id": "218",
-    "slug": "briggs-218",
-    "name": "Briggs",
-    "sex": "Male",
-    "location": "Out of State - LA",
-    "blurb": "Briggs was originally a stray found in Baton Rouge. He was transferred between shelters and had a few failed fosters and adoptions due to human error.",
-    "adoptedMonth": "2026-05",
-    "image": "/alumni/briggs-218"
-  },
-  {
     "id": "250",
     "slug": "gunner-250",
     "name": "Gunner",
@@ -648,6 +648,16 @@
     "blurb": "",
     "adoptedMonth": "2026-05",
     "image": "/alumni/gunner-250"
+  },
+  {
+    "id": "218",
+    "slug": "briggs-218",
+    "name": "Briggs",
+    "sex": "Male",
+    "location": "Out of State - LA",
+    "blurb": "Briggs was originally a stray found in Baton Rouge. He was transferred between shelters and had a few failed fosters and adoptions due to human error.",
+    "adoptedMonth": "2026-05",
+    "image": "/alumni/briggs-218"
   },
   {
     "id": "248",
@@ -686,7 +696,7 @@
     "sex": "Female",
     "location": "Upper Gulf Coast (Houston)",
     "blurb": "Meet Grace, a four‑month‑old rescued pup with the classic look and temperament of herding breeds — smart, athletic, people‑oriented, and eager to learn.",
-    "adoptedMonth": "2026-04",
+    "adoptedMonth": "2026-05",
     "image": "/alumni/grace-253"
   },
   {
@@ -730,16 +740,6 @@
     "image": "/alumni/oakley-229"
   },
   {
-    "id": "185",
-    "slug": "cash-185",
-    "name": "Cash",
-    "sex": "Male",
-    "location": "Upper Gulf Coast (Houston)",
-    "blurb": "Cash was rescued from the euthanasia list at a Houston shelter​",
-    "adoptedMonth": "2026-04",
-    "image": "/alumni/cash-185"
-  },
-  {
     "id": "232",
     "slug": "lita-232",
     "name": "Lita",
@@ -748,6 +748,16 @@
     "blurb": "Lita was pulled from a rural Houston area shelter, after she and her (presumed) brother were found as strays.",
     "adoptedMonth": "2026-04",
     "image": "/alumni/lita-232"
+  },
+  {
+    "id": "185",
+    "slug": "cash-185",
+    "name": "Cash",
+    "sex": "Male",
+    "location": "Upper Gulf Coast (Houston)",
+    "blurb": "Cash was rescued from the euthanasia list at a Houston shelter​",
+    "adoptedMonth": "2026-04",
+    "image": "/alumni/cash-185"
   },
   {
     "id": "234",
@@ -800,16 +810,6 @@
     "image": "/alumni/odie-150"
   },
   {
-    "id": "148",
-    "slug": "camille-79-148",
-    "name": "Camille 79",
-    "sex": "Female",
-    "location": "Central Texas (Waco)",
-    "blurb": "Camilla (79) was rescued from a 110+ dog plus hoarding situation in North Texas.",
-    "adoptedMonth": "2026-03",
-    "image": "/alumni/camille-79-148"
-  },
-  {
     "id": "169",
     "slug": "gwen-ok-169",
     "name": "Gwen (OK)",
@@ -818,6 +818,16 @@
     "blurb": "Gwen (renamed Piper by her foster) is one of our pups from the OK hoarding case. At approximately 5 months and 15 lbs., Gwen is very timid and skittish at this time. She is allowin",
     "adoptedMonth": "2026-03",
     "image": "/alumni/gwen-ok-169"
+  },
+  {
+    "id": "148",
+    "slug": "camille-79-148",
+    "name": "Camille 79",
+    "sex": "Female",
+    "location": "Central Texas (Waco)",
+    "blurb": "Camilla (79) was rescued from a 110+ dog plus hoarding situation in North Texas.",
+    "adoptedMonth": "2026-03",
+    "image": "/alumni/camille-79-148"
   },
   {
     "id": "192",
@@ -886,7 +896,7 @@
     "sex": "Female",
     "location": "Central Texas (Waco)",
     "blurb": "Blaire is one of the pups from the OK hoarding group. She is shy and timid, but is quickly learning how to be a house dog with the help of her foster, who is also a dog trainer. Un",
-    "adoptedMonth": "2026-02",
+    "adoptedMonth": "2026-03",
     "image": "/alumni/blaire-ok-168"
   },
   {
@@ -896,7 +906,7 @@
     "sex": "Female",
     "location": "Central Texas (Waco)",
     "blurb": "Laverne was rescued from a hoarding situation that involved over 30 dogs (along with Blaire, Duncan, Gwen)",
-    "adoptedMonth": "2026-02",
+    "adoptedMonth": "2026-03",
     "image": "/alumni/laverne-ok-174"
   },
   {
@@ -966,7 +976,7 @@
     "sex": "Male",
     "location": "Upper Gulf Coast (Houston)",
     "blurb": "Maximillian, Firu, Amigo, Linda and Sofi were born to a stray mama on 12/1/2025.",
-    "adoptedMonth": "2026-01",
+    "adoptedMonth": "2026-02",
     "image": "/alumni/firu-186"
   },
   {
@@ -976,18 +986,8 @@
     "sex": "Male",
     "location": "Upper Gulf Coast (Houston)",
     "blurb": "Maximillian, Firu, Amigo, Linda and Sofi were born to a stray mama on 12/1/2025.",
-    "adoptedMonth": "2026-01",
+    "adoptedMonth": "2026-02",
     "image": "/alumni/amigo-188"
-  },
-  {
-    "id": "190",
-    "slug": "linda-190",
-    "name": "Linda",
-    "sex": "Female",
-    "location": "Upper Gulf Coast (Houston)",
-    "blurb": "Maximillian, Firu, Amigo, Linda and Sofi were born to a stray mama on 12/1/2025.",
-    "adoptedMonth": "2026-01",
-    "image": "/alumni/linda-190"
   },
   {
     "id": "184",
@@ -998,6 +998,16 @@
     "blurb": "Bernadette (formerly known as Toffee) was rescued from a North Texas shelter.",
     "adoptedMonth": "2026-01",
     "image": "/alumni/bernadette-184"
+  },
+  {
+    "id": "190",
+    "slug": "linda-190",
+    "name": "Linda",
+    "sex": "Female",
+    "location": "Upper Gulf Coast (Houston)",
+    "blurb": "Maximillian, Firu, Amigo, Linda and Sofi were born to a stray mama on 12/1/2025.",
+    "adoptedMonth": "2026-01",
+    "image": "/alumni/linda-190"
   },
   {
     "id": "160",
@@ -1060,16 +1070,6 @@
     "image": "/alumni/payton-178"
   },
   {
-    "id": "149",
-    "slug": "morty-149",
-    "name": "Morty",
-    "sex": "Male",
-    "location": "Central Texas (Waco)",
-    "blurb": "Morty was rescued from a 110+ dog plus hoarding situation in North Texas.",
-    "adoptedMonth": "2025-12",
-    "image": "/alumni/morty-149"
-  },
-  {
     "id": "106",
     "slug": "hank-50-106",
     "name": "Hank #50",
@@ -1078,6 +1078,16 @@
     "blurb": "Hank (#45) was rescued from a 110+ breeder hoarding case (the Heartland Hoarding Dogs) in North Texas.",
     "adoptedMonth": "2025-12",
     "image": "/alumni/hank-50-106"
+  },
+  {
+    "id": "149",
+    "slug": "morty-149",
+    "name": "Morty",
+    "sex": "Male",
+    "location": "Central Texas (Waco)",
+    "blurb": "Morty was rescued from a 110+ dog plus hoarding situation in North Texas.",
+    "adoptedMonth": "2025-12",
+    "image": "/alumni/morty-149"
   },
   {
     "id": "177",
@@ -1110,6 +1120,16 @@
     "image": "/alumni/rusty-166"
   },
   {
+    "id": "156",
+    "slug": "private-jack-156",
+    "name": "Private Jack",
+    "sex": "Male",
+    "location": "Upper Gulf Coast (Houston)",
+    "blurb": "Private Jack (PJ) was rescued from a small rural shelter in N. Texas.",
+    "adoptedMonth": "2025-12",
+    "image": "/alumni/private-jack-156"
+  },
+  {
     "id": "173",
     "slug": "shawnee-ok-173",
     "name": "Shawnee (OK)",
@@ -1128,16 +1148,6 @@
     "blurb": "Tulsa (mom) and her four pups (Avalanche, Rusty, Goofy Gus, and Lilah) hail from San Angelo by way of Oklahoma. This family was part of another hoarding case we partnered with anot",
     "adoptedMonth": "2025-12",
     "image": "/alumni/goofy-gus-165"
-  },
-  {
-    "id": "156",
-    "slug": "private-jack-156",
-    "name": "Private Jack",
-    "sex": "Male",
-    "location": "Upper Gulf Coast (Houston)",
-    "blurb": "Private Jack (PJ) was rescued from a small rural shelter in N. Texas.",
-    "adoptedMonth": "2025-12",
-    "image": "/alumni/private-jack-156"
   },
   {
     "id": "176",
@@ -1170,16 +1180,6 @@
     "image": "/alumni/gracie-91"
   },
   {
-    "id": "120",
-    "slug": "mallory-120",
-    "name": "Mallory",
-    "sex": "Female",
-    "location": "Unassigned",
-    "blurb": "Mallory is a sweet, older female pup whose main goal in life is to be loved. She is a super easy pup! Good around other dogs, house/ leash trained, no resource guarding issues - th",
-    "adoptedMonth": "2025-12",
-    "image": "/alumni/mallory-120"
-  },
-  {
     "id": "162",
     "slug": "beaux-162",
     "name": "Beaux",
@@ -1188,6 +1188,16 @@
     "blurb": "Beau was found abandoned and sick in a high-stray area of SE Texas.",
     "adoptedMonth": "2025-12",
     "image": "/alumni/beaux-162"
+  },
+  {
+    "id": "120",
+    "slug": "mallory-120",
+    "name": "Mallory",
+    "sex": "Female",
+    "location": "Unassigned",
+    "blurb": "Mallory is a sweet, older female pup whose main goal in life is to be loved. She is a super easy pup! Good around other dogs, house/ leash trained, no resource guarding issues - th",
+    "adoptedMonth": "2025-12",
+    "image": "/alumni/mallory-120"
   },
   {
     "id": "93",
@@ -1360,16 +1370,6 @@
     "image": "/alumni/lucy-90"
   },
   {
-    "id": "89",
-    "slug": "jay-89",
-    "name": "Jay",
-    "sex": "Male",
-    "location": "Hill Country (SA/Austin)",
-    "blurb": "Jay and his brother Crowley were surrendered to a high kill Houston shelter after their owners lost their home.",
-    "adoptedMonth": "2025-11",
-    "image": "/alumni/jay-89"
-  },
-  {
     "id": "138",
     "slug": "wally-138",
     "name": "Wally",
@@ -1378,6 +1378,16 @@
     "blurb": "Wally (#76) was rescued from a 110+ breeder hoarding case (the Heartland Hoarding Dogs) in North Texas.",
     "adoptedMonth": "2025-11",
     "image": "/alumni/wally-138"
+  },
+  {
+    "id": "89",
+    "slug": "jay-89",
+    "name": "Jay",
+    "sex": "Male",
+    "location": "Hill Country (SA/Austin)",
+    "blurb": "Jay and his brother Crowley were surrendered to a high kill Houston shelter after their owners lost their home.",
+    "adoptedMonth": "2025-11",
+    "image": "/alumni/jay-89"
   },
   {
     "id": "126",
@@ -1460,16 +1470,6 @@
     "image": "/alumni/flare-132"
   },
   {
-    "id": "115",
-    "slug": "flicker-118-115",
-    "name": "Flicker 118",
-    "sex": "Female",
-    "location": "Hill Country (SA/Austin)",
-    "blurb": "Flicker - female lighter sable tri",
-    "adoptedMonth": "2025-10",
-    "image": "/alumni/flicker-118-115"
-  },
-  {
     "id": "136",
     "slug": "ajax-136",
     "name": "Ajax",
@@ -1500,6 +1500,16 @@
     "image": "/alumni/flame-117-116"
   },
   {
+    "id": "115",
+    "slug": "flicker-118-115",
+    "name": "Flicker 118",
+    "sex": "Female",
+    "location": "Hill Country (SA/Austin)",
+    "blurb": "Flicker - female lighter sable tri",
+    "adoptedMonth": "2025-10",
+    "image": "/alumni/flicker-118-115"
+  },
+  {
     "id": "113",
     "slug": "rose-94-113",
     "name": "Rose 94",
@@ -1510,16 +1520,6 @@
     "image": "/alumni/rose-94-113"
   },
   {
-    "id": "122",
-    "slug": "maxey-122",
-    "name": "Maxey",
-    "sex": "Female",
-    "location": "Upper Gulf Coast (Houston)",
-    "blurb": "Maxey was rescued from a 110+ dog plus hoarding situation in North Texas.",
-    "adoptedMonth": "2025-10",
-    "image": "/alumni/maxey-122"
-  },
-  {
     "id": "88",
     "slug": "firecracker-88",
     "name": "Firecracker",
@@ -1528,6 +1528,16 @@
     "blurb": "Firecracker and her mom, July (2025 Alum), were found as strays and brought into a high-kill Texas shelter.",
     "adoptedMonth": "2025-10",
     "image": "/alumni/firecracker-88"
+  },
+  {
+    "id": "122",
+    "slug": "maxey-122",
+    "name": "Maxey",
+    "sex": "Female",
+    "location": "Upper Gulf Coast (Houston)",
+    "blurb": "Maxey was rescued from a 110+ dog plus hoarding situation in North Texas.",
+    "adoptedMonth": "2025-10",
+    "image": "/alumni/maxey-122"
   },
   {
     "id": "125",
@@ -1560,14 +1570,14 @@
     "image": "/alumni/henry-73-112"
   },
   {
-    "id": "102",
-    "slug": "river-102",
-    "name": "River",
-    "sex": "Male",
-    "location": "Hill Country (SA/Austin)",
-    "blurb": "River was rescued from an 80+ dog hoarding situation in N. Texas",
+    "id": "123",
+    "slug": "lucky-123",
+    "name": "Lucky",
+    "sex": "Female",
+    "location": "Upper Gulf Coast (Houston)",
+    "blurb": "Lucky (107) was rescued from a 110+ dog plus hoarding situation in North Texas.",
     "adoptedMonth": "2025-10",
-    "image": "/alumni/river-102"
+    "image": "/alumni/lucky-123"
   },
   {
     "id": "114",
@@ -1580,14 +1590,14 @@
     "image": "/alumni/nacho-75-114"
   },
   {
-    "id": "123",
-    "slug": "lucky-123",
-    "name": "Lucky",
-    "sex": "Female",
-    "location": "Upper Gulf Coast (Houston)",
-    "blurb": "Lucky (107) was rescued from a 110+ dog plus hoarding situation in North Texas.",
+    "id": "102",
+    "slug": "river-102",
+    "name": "River",
+    "sex": "Male",
+    "location": "Hill Country (SA/Austin)",
+    "blurb": "River was rescued from an 80+ dog hoarding situation in N. Texas",
     "adoptedMonth": "2025-10",
-    "image": "/alumni/lucky-123"
+    "image": "/alumni/river-102"
   },
   {
     "id": "79",
@@ -1656,7 +1666,7 @@
     "sex": "Female",
     "location": "North Texas (DFW)",
     "blurb": "In Oct. 2024, we were asked if we could assist with a big hoarding case in far NTX. BCSAVE and ABCR w/ rescues from TX and other states came together to save 44 pups from a much la",
-    "adoptedMonth": "2025-09",
+    "adoptedMonth": "2025-10",
     "image": "/alumni/iris-108"
   },
   {
@@ -1740,16 +1750,6 @@
     "image": "/alumni/gracie-heartland-24"
   },
   {
-    "id": "86",
-    "slug": "frizzle-86",
-    "name": "Frizzle",
-    "sex": "Female",
-    "location": "Unassigned",
-    "blurb": "Frizzle was surrendered to the shelter for chasing chickens. She is dog/ kid/ cat friendly, super sweet and smart! She also loves to play while she is nervous at first, she warms u",
-    "adoptedMonth": "2025-09",
-    "image": "/alumni/frizzle-86"
-  },
-  {
     "id": "92",
     "slug": "poe-92",
     "name": "Poe",
@@ -1758,6 +1758,16 @@
     "blurb": "Poe was rescued from a rural Texas shelter after being found as a stray. Please check back in for his bio or submit an adoption application to learn more!",
     "adoptedMonth": "2025-09",
     "image": "/alumni/poe-92"
+  },
+  {
+    "id": "86",
+    "slug": "frizzle-86",
+    "name": "Frizzle",
+    "sex": "Female",
+    "location": "Unassigned",
+    "blurb": "Frizzle was surrendered to the shelter for chasing chickens. She is dog/ kid/ cat friendly, super sweet and smart! She also loves to play while she is nervous at first, she warms u",
+    "adoptedMonth": "2025-09",
+    "image": "/alumni/frizzle-86"
   },
   {
     "id": "87",
