@@ -76,6 +76,116 @@ one. The decision is open — don't read the current state as a choice.
 - Two of the wins are theoretical for us: the only function we had was deleted
   (live dog updates now run in the browser), and the meta-tag `noindex` works.
 
+## Recommendation: GitHub Pages
+
+### What decides it
+
+- **Adopted dogs must come off the site.** That needs a frequent rebuild.
+  Public repo on GitHub Pages: free and unmetered. Netlify free: ~20 deploys a
+  month against the ~700 an hourly cadence needs.
+- **This is not hypothetical.** Measured 2026-12-01, with the rebuild stopped:
+  two adoptable dogs with no page, three adopted dogs still listed.
+- A rescue website has one job that matters more than the rest. That's it.
+
+### What makes it right for this rescue specifically
+
+- **One account, not two.** Hosting lives in the same account as the code.
+  Netlify is a second account to own, fund and keep two admins on.
+- **Config survives people.** `deploy.yml` is in the repo. Netlify's settings
+  are in a dashboard and leave with whoever holds the login. The Cloudflare
+  account was lost this way — not because a volunteer left, but because the
+  account itself became unreachable.
+- **No meter to run out.** Netlify's free plan already ran out once
+  (2026-09-22) and the site froze on a stale build for three hours.
+
+### What it costs us
+
+- **No deploy previews.** This is the real loss. Previews would have caught
+  `/proto/editor/` and `/guide/` reaching the public domain. On Pages, changes
+  get checked locally, which depends on someone remembering to.
+- **Editors need a free GitHub account.** Naomi and Lilly are long-term
+  fixtures, so this is a one-time five minutes each, not recurring friction.
+- A named account per editor is also better governance than a shared login:
+  every change carries who made it and when.
+
+### What would change the answer
+
+Only this: if a volunteer must be able to edit with an email address and no
+GitHub account, **and** someone will fund Netlify. Even then it's a weak bet —
+Git Gateway depends on Netlify Identity, which is deprecated, so the money buys
+a path being retired.
+
+## Pricing
+
+Figures as understood in late 2026. **Confirm before committing** — both
+vendors have changed pricing models recently.
+
+### GitHub
+
+| Plan | Pages on private repo | Actions minutes/month | Cost |
+| --- | --- | --- | --- |
+| Free, public repo | n/a — public is free | Unlimited | $0 |
+| Free, private repo | **Not available** | 2,000 | $0 |
+| Team | Yes | 3,000 | ~$4 per user |
+| Enterprise | Yes | 50,000 | ~$21 per user |
+
+- **Chase GitHub for Nonprofits first.** GitHub offers Team free to verified
+  501(c)(3) organizations. If BCSAVE qualifies, a private repo with Pages and
+  3,000 Actions minutes costs nothing. This is the single most valuable thing
+  to apply for.
+- Without it, Team at 5 people is roughly $20/month, $240/year.
+
+### Netlify
+
+- Free: 300 credits/month; a production deploy costs 15 → about **20 deploys**.
+- Paid tiers run roughly $19 per member per month.
+- Worth asking Netlify about nonprofit terms too, if we end up there.
+
+### The real cost comparison
+
+Public repo on GitHub Pages is **$0 with no ceiling**. Everything else has
+either a bill or a meter.
+
+## Public or private repo
+
+Private is the better default, for a reason that isn't obvious.
+
+### The case for private
+
+- **These docs are candid and currently public.** STATUS.md and this file say
+  the euthanasia policy is unconfirmed, that copy hasn't been read by anyone at
+  the rescue, and tell the story of losing a hosting account. That is internal
+  laundry on a public repository belonging to a dog rescue. An applicant or a
+  donor can read it.
+- It also removes an old personal email address that sits on 30 early commits.
+- The built site stays public either way. Going private hides the source, the
+  build config, the internal docs and the commit history — not the website.
+
+### What private costs
+
+- **Pages on a private repo needs a paid plan.** Free doesn't offer it. Solved
+  if the nonprofit application comes through.
+- **Actions stops being free.** Measured over the last 29 successful runs: mean
+  2.5 minutes, longest 5m44s, billed about 4 minutes a run across the build and
+  deploy jobs.
+
+| Cadence | Minutes/month | Fits Free (2,000)? | Fits Team (3,000)? |
+| --- | --- | --- | --- |
+| Hourly | 2,880 | No | Barely — no headroom |
+| Every 2 hours | 1,440 | Yes | Yes |
+| Every 3 hours | 960 | Yes | Yes |
+| Every 6 hours | 480 | Yes | Yes |
+
+### The shape that works
+
+- **Private repo + GitHub for Nonprofits Team + rebuild every 2 hours.**
+- Free, private, and functional with real headroom.
+- The browser live layer already patches `/dogs` against ShelterManager on
+  every page load, so the list stays correct between rebuilds. The rebuild is
+  what gives a new dog its own page — a two-hour wait for that is fine.
+- Hourly on a private repo is a trap: 2,880 of 3,000 minutes leaves nothing for
+  a bad month, and the bill or the silence arrives without warning.
+
 ## Fixing either path
 
 ### If we stay on Netlify
@@ -118,9 +228,15 @@ one. The decision is open — don't read the current state as a choice.
 
 ## Open
 
-Undecided: which host, which repo is canonical, and how volunteers sign in to
-edit. What settles it: whether volunteers must be able to edit without a GitHub
-account, and whether anyone is willing to pay Netlify monthly if so.
+- **Recommended:** GitHub Pages, private repo, GitHub for Nonprofits, rebuild
+  every 2 hours. See above.
+- **Still undecided:** which repo is canonical, and how volunteers sign in to
+  edit.
+- **What would settle the sign-in question:** whether a volunteer must be able
+  to edit without a GitHub account. Naomi and Lilly are long-term, so one
+  account each looks like the cheaper answer by a wide margin.
+- **Blocking everything:** the repo has to stop being a fork, and only the
+  source owner can start a transfer.
 
 ## History
 
