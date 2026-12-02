@@ -33,11 +33,27 @@ export const STATUS_LABEL: Record<DogStatus, string> = {
   trial: "On trial",
 };
 
-export const STATUS_BLURB: Record<DogStatus, string> = {
-  "coming-soon":
-    "Not quite ready for adoption yet — still being assessed, treated or settled into a foster home.",
-  trial:
-    "Currently in a trial adoption. If it works out they have found their home; if not, they will be back on the list.",
+/**
+ * The note on a dog's own page. Written as a lead and a body so the dog's
+ * name can carry the sentence rather than being bolted onto a generic one.
+ *
+ * The trial wording is the rescue's own call: a dog on trial still takes
+ * applications. A trial that falls through means they already have somewhere
+ * to start, and one that works out is a chance to point a good applicant at
+ * another dog. Don't quietly turn this into a closed door.
+ */
+export const STATUS_NOTE: Record<DogStatus, (name: string) => { lead: string; body: string }> = {
+  "coming-soon": (name) => ({
+    lead: `${name} is coming soon.`,
+    body: "Not quite ready for adoption yet — still being assessed, treated or settling into a foster home.",
+  }),
+  trial: (name) => ({
+    lead: `${name} is on a trial adoption.`,
+    body:
+      "Go ahead and apply anyway — if the trial doesn't work out we'll already " +
+      "have your application, and if it does, we'd love to introduce you to one " +
+      "of our other awesome pups.",
+  }),
 };
 
 export function withStatus(status: DogStatus, list: Dog[] = dogs): Dog[] {

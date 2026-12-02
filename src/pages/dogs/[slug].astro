@@ -2,7 +2,7 @@
 import { url } from "../../lib/url";
 import Base from "../../layouts/Base.astro";
 import DogCard from "../../components/DogCard.astro";
-import { dogs, isPuppy, bioParagraphHtml, STATUS_LABEL, STATUS_BLURB } from "../../data/dogs";
+import { dogs, isPuppy, bioParagraphHtml, STATUS_NOTE } from "../../data/dogs";
 import type { Dog } from "../../data/dogs";
 import { forms } from "../../data/links";
 import { factRows } from "../../lib/dog-format";
@@ -131,8 +131,8 @@ const more = dogs.filter((d) => d.slug !== dog.slug).slice(0, 4);
             dog.status && (
               <div class="panel status-note" data-status={dog.status}>
                 <p style="margin: 0;">
-                  <strong>{dog.name} is {STATUS_LABEL[dog.status].toLowerCase()}.</strong>{" "}
-                  {STATUS_BLURB[dog.status]}
+                  <strong>{STATUS_NOTE[dog.status](dog.name).lead}</strong>{" "}
+                  {STATUS_NOTE[dog.status](dog.name).body}
                 </p>
               </div>
             )
