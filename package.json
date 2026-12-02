@@ -9,7 +9,7 @@
     "dev": "astro dev",
     "fetch:dogs": "node scripts/fetch-dogs.mjs",
     "fetch:alumni": "node scripts/fetch-alumni.mjs",
-    "build": "npm run fetch:dogs && astro build",
+    "build": "npm run fetch:dogs && npm run fetch:alumni && astro build && npm run check:dist",
     "build:offline": "astro build",
     "preview": "astro preview",
     "astro": "astro",
