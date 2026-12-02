@@ -18,6 +18,30 @@ export interface Dog {
   bio: string;
   /** Path stems under /public/dogs — append `.webp` or `-t.webp`. */
   images: string[];
+  /**
+   * From a ShelterManager flag, not a feed field — see STATUS_FLAGS in
+   * asm-core.mjs. Absent for most dogs, which are simply available.
+   */
+  status?: DogStatus;
+}
+
+export type DogStatus = "coming-soon" | "trial";
+
+/** What each status is called on the page, and what it means to a visitor. */
+export const STATUS_LABEL: Record<DogStatus, string> = {
+  "coming-soon": "Coming soon",
+  trial: "On trial",
+};
+
+export const STATUS_BLURB: Record<DogStatus, string> = {
+  "coming-soon":
+    "Not quite ready for adoption yet — still being assessed, treated or settled into a foster home.",
+  trial:
+    "Currently in a trial adoption. If it works out they have found their home; if not, they will be back on the list.",
+};
+
+export function withStatus(status: DogStatus, list: Dog[] = dogs): Dog[] {
+  return list.filter((d) => d.status === status);
 }
 
 export const dogs = raw as Dog[];

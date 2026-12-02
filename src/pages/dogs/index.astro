@@ -17,6 +17,10 @@ const regions = locations();
 
 // Chip counts, so nobody taps a filter that returns nothing.
 const counts = { puppy: 0, young: 0, adult: 0, senior: 0 };
+const statusCounts = {
+  "coming-soon": dogs.filter((d) => d.status === "coming-soon").length,
+  trial: dogs.filter((d) => d.status === "trial").length,
+};
 for (const d of dogs) counts[ageGroup(d)]++;
 ---
 
@@ -97,6 +101,27 @@ for (const d of dogs) counts[ageGroup(d)]++;
       <p class="filters__label">Sex</p>
       <button class="chip" data-filter="sex:Female" aria-pressed="false">Female</button>
       <button class="chip" data-filter="sex:Male" aria-pressed="false">Male</button>
+
+      {
+        /* Only shown when the rescue has dogs in that state — an empty filter
+           is worse than no filter. These come from ShelterManager flags, so
+           the counts move on their own. */
+        (statusCounts["coming-soon"] > 0 || statusCounts.trial > 0) && (
+          <>
+            <p class="filters__label">Status</p>
+            {statusCounts["coming-soon"] > 0 && (
+              <button class="chip" data-filter="status:coming-soon" aria-pressed="false">
+                Coming soon (<span data-chip-count>{statusCounts["coming-soon"]}</span>)
+              </button>
+            )}
+            {statusCounts.trial > 0 && (
+              <button class="chip" data-filter="status:trial" aria-pressed="false">
+                On trial (<span data-chip-count>{statusCounts.trial}</span>)
+              </button>
+            )}
+          </>
+        )
+      }
 
       <p class="filters__label">Region</p>
       {

@@ -22,6 +22,29 @@ export const ADOPTABLE_URL =
   `${ASM_BASE}?account=${ASM_ACCOUNT}&method=html_adoptable_animals`;
 
 /**
+ * Animals carrying one of BCSAVE's ShelterManager flags.
+ *
+ * The parameter is `flag`, singular. `flags` plural is a different method
+ * signature and answers "ERROR: Invalid flag" for every value, which reads
+ * like a bad flag name rather than a bad parameter — worth knowing before
+ * concluding a flag does not exist.
+ *
+ * Flag names are account-specific lookup data, not an ASM vocabulary, so
+ * these two strings have to match what the rescue actually types in
+ * ShelterManager. Verified 2026-12-01: "Coming Soon" returned 22 animals and
+ * "Trial Adoption" 7.
+ */
+export const flaggedUrl = (flag) =>
+  `${ASM_BASE}?account=${ASM_ACCOUNT}&method=html_flagged_animals` +
+  `&flag=${encodeURIComponent(flag)}`;
+
+/** The flags that change how a dog is shown, and the status each maps to. */
+export const STATUS_FLAGS = [
+  { flag: "Coming Soon", status: "coming-soon" },
+  { flag: "Trial Adoption", status: "trial" },
+];
+
+/**
  * Fetch a feed with retries.
  *
  * The widest adopted-animals query runs to ~2.7MB and can take 30s+, and the

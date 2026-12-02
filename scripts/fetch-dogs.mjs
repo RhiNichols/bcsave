@@ -19,6 +19,7 @@ import fs from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { ADOPTABLE_URL, fetchText, parseFeed, fetchPhoto, pool, prunePhotos } from "./lib/asm.mjs";
+import { flaggedUrl, STATUS_FLAGS, idsIn } from "../src/lib/asm-core.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const IMG_DIR = path.join(ROOT, "public", "dogs");
@@ -32,6 +33,27 @@ async function main() {
 
   const dogs = parseFeed(html);
   console.log(`Parsed ${dogs.length} dogs`);
+
+  // Coming Soon and Trial Adoption are ShelterManager flags, not fields on the
+  // adoptable feed, so they come from a second request each. Nearly all of
+  // these dogs are already in the feed above — the flag only says how to show
+  // them. A flag feed that fails to load leaves every dog unflagged rather
+  // than failing the build: a missing badge is better than no site.
+  for (const { flag, status } of STATUS_FLAGS) {
+    try {
+      const ids = new Set(idsIn(await fetchText(flaggedUrl(flag))));
+      let hit = 0;
+      for (const d of dogs) {
+        if (ids.has(String(d.id))) {
+          d.status = status;
+          hit++;
+        }
+      }
+      console.log(`  flag "${flag}": ${ids.size} in ShelterManager, ${hit} matched`);
+    } catch (err) {
+      console.warn(`  flag "${flag}" could not be read (${err.message}) — skipping`);
+    }
+  }
 
   await fs.mkdir(IMG_DIR, { recursive: true });
 

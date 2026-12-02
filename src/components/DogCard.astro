@@ -1,6 +1,6 @@
 ---
 import type { Dog } from "../data/dogs";
-import { isPuppy, ageGroup } from "../data/dogs";
+import { isPuppy, ageGroup, STATUS_LABEL } from "../data/dogs";
 import { url } from "../lib/url";
 
 interface Props {
@@ -30,6 +30,7 @@ const snippet = dog.bio.split("\n\n")[0] ?? "";
   data-sex={dog.sex}
   data-age={ageGroup(dog)}
   data-location={dog.location}
+  data-status={dog.status ?? ""}
 >
   <div class="dog__media">
     <img
@@ -42,7 +43,15 @@ const snippet = dog.bio.split("\n\n")[0] ?? "";
       loading={eager ? "eager" : "lazy"}
       decoding="async"
     />
-    {isPuppy(dog) && <span class="dog__tag dog__tag--puppy">Puppy</span>}
+    {
+      /* Status outranks Puppy: a visitor needs to know a dog isn't available
+         before they need to know its age. */
+      dog.status ? (
+        <span class={`dog__tag dog__tag--${dog.status}`}>{STATUS_LABEL[dog.status]}</span>
+      ) : (
+        isPuppy(dog) && <span class="dog__tag dog__tag--puppy">Puppy</span>
+      )
+    }
   </div>
 
   <div class="dog__body">

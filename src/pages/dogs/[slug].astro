@@ -2,7 +2,7 @@
 import { url } from "../../lib/url";
 import Base from "../../layouts/Base.astro";
 import DogCard from "../../components/DogCard.astro";
-import { dogs, isPuppy, bioParagraphHtml } from "../../data/dogs";
+import { dogs, isPuppy, bioParagraphHtml, STATUS_LABEL, STATUS_BLURB } from "../../data/dogs";
 import type { Dog } from "../../data/dogs";
 import { forms } from "../../data/links";
 import { factRows } from "../../lib/dog-format";
@@ -122,6 +122,21 @@ const more = dogs.filter((d) => d.slug !== dog.slug).slice(0, 4);
               <a class="btn btn--brand btn--block" href={url("/dogs")}>Meet the dogs still waiting</a>
             </div>
           </div>
+
+          {
+            /* A dog can be adoptable in ShelterManager and still not be ready
+               to go home — "Coming Soon" and "Trial Adoption" are flags on the
+               record, not a separate list. Saying so here stops someone
+               applying for a dog who is already living with somebody. */
+            dog.status && (
+              <div class="panel status-note" data-status={dog.status}>
+                <p style="margin: 0;">
+                  <strong>{dog.name} is {STATUS_LABEL[dog.status].toLowerCase()}.</strong>{" "}
+                  {STATUS_BLURB[dog.status]}
+                </p>
+              </div>
+            )
+          }
 
           <div data-apply data-dog-id={dog.id}>
             <div class="btn-row">

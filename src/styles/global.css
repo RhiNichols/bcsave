@@ -777,6 +777,36 @@ a.hero__eyebrow:hover .hero__eyebrow-go {
   background: var(--accent);
 }
 
+/* Status badges. Coming Soon is informational, so it borrows the brand blue;
+   On Trial means "not available right now", so it is deliberately drabber —
+   a visitor should read it as a closed door, not an invitation. */
+.dog__tag--coming-soon {
+  background: var(--brand-deep);
+}
+
+.dog__tag--trial {
+  background: #5d564a;
+}
+
+/* The note on a dog's own page. Coming Soon reads as anticipation, On Trial
+   as a closed door, so they are not the same colour. */
+.status-note {
+  margin-bottom: 1.25rem;
+  font-size: 0.93rem;
+}
+
+.status-note[data-status="coming-soon"] {
+  background: var(--brand-wash);
+  border-color: var(--accent-line);
+  color: var(--accent-ink);
+}
+
+.status-note[data-status="trial"] {
+  background: var(--paper-warm);
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+
 /* Added since the last build (src/lib/live-dogs.ts). Top right, so it can sit
    beside a Puppy tag. */
 .dog__tag--new {
