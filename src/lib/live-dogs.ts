@@ -269,36 +269,6 @@ export async function refreshGrid(
   }
 }
 
-/**
- * Say, on the page, that these listings came from ShelterManager.
- *
- * The integration is otherwise invisible — a list of dogs looks identical
- * whether it was pulled from the rescue's own system or typed out by hand.
- * Anyone being asked to approve this site needs to be able to see which it is,
- * so this states it in plain language and prints the time the feed was last
- * read as evidence.
- *
- * Only ever called after a successful live read, so it cannot claim a
- * connection that is not there.
- */
-export function showLiveStatus(el: HTMLElement, r: RefreshResult) {
-  const when = new Date(r.fetchedAt);
-  const time = Number.isNaN(when.valueOf())
-    ? null
-    : when.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
-
-  const changes: string[] = [];
-  if (r.removed) changes.push(`${r.removed} adopted since the last build`);
-  if (r.added) changes.push(`${r.added} just added`);
-
-  el.innerHTML =
-    `<span class="live-dot" aria-hidden="true"></span>` +
-    `<span><strong>${r.total} dogs, live from ShelterManager.</strong> ` +
-    `Volunteers post dogs there and this page follows` +
-    (time ? `, checked at ${time}` : "") +
-    `.${changes.length ? ` ${changes.join(", ")}.` : ""}</span>`;
-  el.hidden = false;
-}
 
 /** Recompute every "N" on the page from the cards actually present. */
 export function recount(grid: HTMLElement) {

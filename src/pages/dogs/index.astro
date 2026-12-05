@@ -58,7 +58,6 @@ for (const d of dogs) counts[ageGroup(d)]++;
 
       {/* Filled in only after the live ShelterManager read succeeds, so it can
           never claim a connection that isn't working. */}
-      <p class="live-status" id="live-status" hidden></p>
 
       {/* Shown when the 404 page forwards an old link to a dog it could not
           pin down (src/pages/404.astro sets the flag). */}
@@ -210,7 +209,7 @@ for (const d of dogs) counts[ageGroup(d)]++;
 </style>
 
 <script>
-  import { refreshGrid, recount, showLiveStatus } from "../../lib/live-dogs";
+  import { refreshGrid, recount } from "../../lib/live-dogs";
   import { recentIds } from "../../lib/recent";
 
   // One-shot: show the note once, then forget it so a reload doesn't repeat it.
@@ -332,9 +331,6 @@ for (const d of dogs) counts[ageGroup(d)]++;
       recount(sections ?? grid);
       syncRecentChip();
       apply(current);
-
-      const status = document.getElementById("live-status");
-      if (status) showLiveStatus(status, result);
     });
   }
 </script>
