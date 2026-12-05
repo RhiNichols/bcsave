@@ -1,0 +1,47 @@
+# Netlify configuration.
+#
+# This file was deleted during the move to GitHub Pages and never replaced
+# when the site came back to Netlify, which cost two things that were only
+# noticed later: the build stopped fetching alumni photos (so every alumni
+# image 404'd on the live site for days), and there was no build cache, so
+# every deploy re-downloaded all 512 dog and alumni photos from
+# ShelterManager — about 213 MB a build.
+#
+# Keeping it in the repo also means the build is readable without a Netlify
+# login, and recoverable if the site is ever disconnected or rebuilt.
+
+[build]
+  # fetch:dogs && fetch:alumni && astro build && check:dist — the last step
+  # refuses to publish a build whose pages point at files that are not there,
+  # which is what should have caught the missing alumni photos.
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Photos are not in git. Without this they are downloaded from ShelterManager
+# in full on every single build. See the plugin for the measurements.
+[[plugins]]
+  package = "/netlify/plugins/cache-photos"
+
+# Astro fingerprints these filenames, so the contents can never change behind
+# a given name. Cache them hard: the site is built for poor rural signal and
+# this removes a conditional request per asset on every page load.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Photo filenames carry the ShelterManager animal id, so a name is never
+# reused for a different dog. A day is plenty and keeps a replaced photo from
+# lingering too long.
+[[headers]]
+  for = "/dogs/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/alumni/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
