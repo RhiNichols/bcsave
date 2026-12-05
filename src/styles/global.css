@@ -819,6 +819,21 @@ a.hero__eyebrow:hover .hero__eyebrow-go {
   margin-bottom: 0.4rem;
 }
 
+/* The signpost to the sections further down the page. Quiet — it is a
+   wayfinding line, not a call to action. */
+.alsohere {
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.alsohere a {
+  color: var(--accent-ink);
+  font-weight: 650;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
 .dog-section__note {
   color: var(--ink-soft);
   max-width: 60ch;

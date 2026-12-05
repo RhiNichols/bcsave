@@ -56,8 +56,29 @@ for (const d of dogs) counts[ageGroup(d)]++;
         honestly which of these goofballs you'd get along with.
       </p>
 
-      {/* Filled in only after the live ShelterManager read succeeds, so it can
-          never claim a connection that isn't working. */}
+      {
+        /* Coming soon and Trial & pending sit below the available dogs, which
+           on a normal day is thirty-odd cards — far enough down that nobody
+           scrolling for a dog would ever learn they exist. This says they do
+           and jumps straight to them. Counts are from the build and get
+           corrected by the live refresh, same as every other number here. */
+        (comingSoon.length > 0 || onTrial.length > 0) && (
+          <p class="alsohere">
+            Also here:{" "}
+            {comingSoon.length > 0 && (
+              <a href="#coming-soon">
+                <span data-count-coming-soon>{comingSoon.length}</span> coming soon
+              </a>
+            )}
+            {comingSoon.length > 0 && onTrial.length > 0 && <span> &middot; </span>}
+            {onTrial.length > 0 && (
+              <a href="#trial">
+                <span data-count-trial>{onTrial.length}</span> in trial adoptions
+              </a>
+            )}
+          </p>
+        )
+      }
 
       {/* Shown when the 404 page forwards an old link to a dog it could not
           pin down (src/pages/404.astro sets the flag). */}
@@ -129,7 +150,7 @@ for (const d of dogs) counts[ageGroup(d)]++;
 
       {
         comingSoon.length > 0 && (
-          <section class="dog-section" data-section="coming-soon">
+          <section class="dog-section" data-section="coming-soon" id="coming-soon">
             <h2 class="dog-section__head">Coming soon</h2>
             <p class="dog-section__note">
               Still being assessed, treated or settling into a foster home. We
@@ -147,7 +168,7 @@ for (const d of dogs) counts[ageGroup(d)]++;
 
       {
         onTrial.length > 0 && (
-          <section class="dog-section" data-section="trial">
+          <section class="dog-section" data-section="trial" id="trial">
             <h2 class="dog-section__head">Trial &amp; pending</h2>
             <p class="dog-section__note">
               Living with a family on a trial adoption, and most likely staying.
@@ -331,6 +352,16 @@ for (const d of dogs) counts[ageGroup(d)]++;
       recount(sections ?? grid);
       syncRecentChip();
       apply(current);
+
+      // The signpost at the top counts the same cards the sections hold.
+      for (const [attr, id] of [
+        ["data-count-coming-soon", "grid-coming-soon"],
+        ["data-count-trial", "grid-trial"],
+      ] as const) {
+        const label = document.querySelector<HTMLElement>(`[${attr}]`);
+        const g = document.getElementById(id);
+        if (label && g) label.textContent = String(g.querySelectorAll(".dog").length);
+      }
     });
   }
 </script>
