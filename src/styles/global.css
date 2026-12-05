@@ -1498,6 +1498,48 @@ code {
 
 /* Denser than the adoptable grid — this is a wall of faces, and the density
    is the message. */
+/* "There is more below this" — for use inside a dark full-width band, which
+   otherwise reads as the foot of the page. */
+.morebelow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 0.65rem 1.25rem;
+  min-height: 44px;
+  border: 1px solid rgba(255, 253, 249, 0.38);
+  border-radius: 999px;
+  color: var(--white);
+  font-weight: 650;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.morebelow:hover,
+.morebelow:focus-visible {
+  background: rgba(255, 253, 249, 0.14);
+  border-color: var(--white);
+}
+
+.morebelow svg {
+  transition: transform 0.2s;
+}
+
+.morebelow:hover svg {
+  transform: translateY(3px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .morebelow svg {
+    animation: morebelow-nudge 2.6s ease-in-out infinite;
+  }
+  @keyframes morebelow-nudge {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(3px); }
+  }
+}
+
 .alumni-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));

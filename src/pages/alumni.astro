@@ -100,12 +100,24 @@ const busiest = months
           <span class="stat__label">Still waiting</span>
         </div>
       </div>
+
+      {/* A full-width dark band reads as the end of a page, because that is
+          what footers look like — people stopped here and never saw the dogs
+          below it. This says plainly that there is more, and jumps to it. */}
+      <a class="morebelow" href="#alumni-list">
+        Meet the dogs who found homes
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M19 12l-7 7-7-7" />
+        </svg>
+      </a>
     </div>
   </section>
 
   {
     months.map((month, mi) => (
       <section
+        id={mi === 0 ? "alumni-list" : undefined}
         class="section section--tight"
         style={mi % 2 === 1 ? "background: var(--paper-warm);" : undefined}
       >
